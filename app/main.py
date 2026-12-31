@@ -43,7 +43,7 @@ def home():
 
 @app.post("/run")
 def trigger_pipeline():
-    return {"outcomes": run_pipeline}
+    return {"outcomes": run_pipeline()}
 
 @app.get("/results")
 def results():
