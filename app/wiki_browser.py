@@ -5,7 +5,9 @@ def collect_wikipedia(company_name: str) -> dict | None:
 
     params = {
         "action": "query",
-        "prop": "extracts",
+        "prop": "extracts|pageprops",
+        "ppprop": "disambiguation",
+        "redirects": 1,
         "titles": company_name,
         "exintro": 1,
         "explaintext": 1,
@@ -25,7 +27,10 @@ def collect_wikipedia(company_name: str) -> dict | None:
         pages = response.json()["query"]["pages"]
         page = pages[0]
 
-        if page.get("missing") or not page.get("extract"):
+        if (page.get("missing") or not page.get("extract")
+                or "disambiguation" in page.get("pageprops", {})):
+            return None
+        if page.get("title", "").casefold() != company_name.strip().casefold():
             return None
 
         return {

@@ -42,7 +42,9 @@ def write_verdict(row_number: int, result: dict, signals: list[dict]):
     evidence = [
         {
             "claim": item["claim"],
-            "source": sources[item["signal_id"]]
+            "source": sources[item["signal_id"]],
+            "criterion": item["criterion"],
+            "quote": item["quote"]
         }
         for item in result["evidence"]
         if item["signal_id"] in sources
