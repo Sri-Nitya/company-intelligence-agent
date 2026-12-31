@@ -2,5 +2,7 @@ fastapi
 uvicorn
 playwright
 google-auth
+gspread
 httpx
 pytest
+google-genai
