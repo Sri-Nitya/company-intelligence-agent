@@ -29,3 +29,16 @@ def save_company(name, website, signals):
                 signals=excluded.signals,
                 updated_at=CURRENT_TIMESTAMP
             """, (name, website, json.dumps(signals)))
+
+def save_verdict(website: str, verdict: dict):
+    website = website.strip().rstrip("/")
+
+    with create_connection() as db:
+        cursor = db.execute("""
+            UPDATE companies
+            SET verdict = ?, updated_at = CURRENT_TIMESTAMP
+            WHERE website = ?
+        """, (json.dumps(verdict), website))
+
+        if cursor.rowcount == 0:
+            raise ValueError("Company not found in database")
