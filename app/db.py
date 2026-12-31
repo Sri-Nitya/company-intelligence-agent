@@ -1,8 +1,11 @@
 import sqlite3
 import json
+import os
 
 def create_connection():
-    conn = sqlite3.connect('companies.db')
+    conn = sqlite3.connect(
+        os.getenv("DB_PATH", 'companies.db')
+    )
     return conn
 
 def initialize_database():
