@@ -27,4 +27,5 @@ def run_pipeline():
         except Exception as exc:
             outcomes.append({"row": row_number, "company": name, "status": "failed",
                              "stage": stage, "error": type(exc).__name__})
+            print(f"{name}: {type(exc).__name__}: {exc}")
     return outcomes
