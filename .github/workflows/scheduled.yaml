@@ -1,0 +1,17 @@
+name: Scheduled Pipeline
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+jobs:
+  run-pipeline:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Trigger pipeline
+        env:
+          APP_URL: ${{ vars.APP_URL }}
+        run: |
+          curl --fail --show-error --max-time 900 -X POST "$APP_URL/run"
