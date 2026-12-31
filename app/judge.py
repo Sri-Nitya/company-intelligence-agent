@@ -62,18 +62,27 @@ def judge_company(company_name: str, signals: list[dict]) -> Verdict:
     {json.dumps(signals)}
     """
 
-    response = client.models.generate_content(
-        model="gemini-3.5-flash-lite",
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            response_mime_type="application/json",
-            response_schema=Verdict
+    for attempt in range(2):
+        response = client.models.generate_content(
+            model="gemini-3.5-flash-lite",
+            contents=prompt,
+            config=types.GenerateContentConfig(
+                response_mime_type="application/json",
+                response_schema=Verdict
+            )
         )
-    )
 
-    verdict = Verdict.model_validate_json(response.text)
-    validate_evidence(verdict, signals)
-    return verdict
+        verdict = Verdict.model_validate_json(response.text)
+        try:
+            validate_evidence(verdict, signals)
+            return verdict
+        except ValueError:
+            if attempt == 1:
+                raise
+            prompt += """
+            Your previous evidence quotes did not match the source text.
+            Copy short, exact quotes from the corresponding signal.
+            """
 
 
 def validate_evidence(verdict: Verdict, signals: list[dict]) -> None:
