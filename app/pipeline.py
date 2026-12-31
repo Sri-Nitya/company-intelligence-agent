@@ -7,7 +7,7 @@ from app.db import save_verdict
 def run_pipeline():
     initialize_database()
     companies = read_companies()
-    for row_number, company in companies[:1]:
+    for row_number, company in companies:
         name = company.get('Company Name')
         website = company.get('Website')
         if name and website:
